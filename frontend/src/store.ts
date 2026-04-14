@@ -31,7 +31,8 @@ interface FlipbookStore {
   loadFromLocalStorage: () => boolean;
 }
 
-function fillImage(src: string): FlipbookImage {
+function fillImage(name: string): FlipbookImage {
+  const src = `${import.meta.env.BASE_URL}images/${name}`;
   return { id: uuidv4(), src, x: 0, y: 0, width: PAGE_WIDTH, height: PAGE_HEIGHT };
 }
 
@@ -40,16 +41,16 @@ function createDefaultFlipbook(): Flipbook {
     id: uuidv4(),
     title: 'My Flipbook',
     pages: [
-      { id: uuidv4(), type: 'cover',      backgroundColor: '#000', images: [fillImage('/images/cover.png')],   title: 'My Flipbook' },
-      { id: uuidv4(), type: 'page',       backgroundColor: '#000', images: [fillImage('/images/slide-2.png')] },
-      { id: uuidv4(), type: 'page',       backgroundColor: '#000', images: [fillImage('/images/slide-3.png')] },
-      { id: uuidv4(), type: 'page',       backgroundColor: '#000', images: [fillImage('/images/slide-4.png')] },
-      { id: uuidv4(), type: 'page',       backgroundColor: '#000', images: [fillImage('/images/slide-5.png')] },
-      { id: uuidv4(), type: 'page',       backgroundColor: '#000', images: [fillImage('/images/slide-6.png')] },
-      { id: uuidv4(), type: 'page',       backgroundColor: '#000', images: [fillImage('/images/slide-7.png')] },
-      { id: uuidv4(), type: 'page',       backgroundColor: '#000', images: [fillImage('/images/slide-8.png')] },
-      { id: uuidv4(), type: 'page',       backgroundColor: '#000', images: [fillImage('/images/slide-9.png')] },
-      { id: uuidv4(), type: 'back-cover', backgroundColor: '#000', images: [fillImage('/images/back.png')] },
+      { id: uuidv4(), type: 'cover',      backgroundColor: '#000', images: [fillImage('cover.png')],   title: 'My Flipbook' },
+      { id: uuidv4(), type: 'page',       backgroundColor: '#000', images: [fillImage('slide-2.png')] },
+      { id: uuidv4(), type: 'page',       backgroundColor: '#000', images: [fillImage('slide-3.png')] },
+      { id: uuidv4(), type: 'page',       backgroundColor: '#000', images: [fillImage('slide-4.png')] },
+      { id: uuidv4(), type: 'page',       backgroundColor: '#000', images: [fillImage('slide-5.png')] },
+      { id: uuidv4(), type: 'page',       backgroundColor: '#000', images: [fillImage('slide-6.png')] },
+      { id: uuidv4(), type: 'page',       backgroundColor: '#000', images: [fillImage('slide-7.png')] },
+      { id: uuidv4(), type: 'page',       backgroundColor: '#000', images: [fillImage('slide-8.png')] },
+      { id: uuidv4(), type: 'page',       backgroundColor: '#000', images: [fillImage('slide-9.png')] },
+      { id: uuidv4(), type: 'back-cover', backgroundColor: '#000', images: [fillImage('back.png')] },
     ],
   };
 }
